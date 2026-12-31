@@ -371,7 +371,7 @@ footer.glass-footer {
         </a>
         <nav class="nav-links">
           <a href="./">Home</a>
-          <a href="setup.html">1-Click Setup</a>
+          <a href="docs.html">Docs</a>
           <a href="support.html" class="active">Support</a>
           <a href="privacy.html">Privacy</a>
           <a href="terms.html">Terms</a>
@@ -390,7 +390,7 @@ footer.glass-footer {
 
     <div class="glass-card" style="--d:0;max-width:860px;margin:0 auto;">
       <span class="pill"><span class="pill-dot"></span>Customer Support</span>
-      <h1><span class="grad-text">Support</span> &amp; Onboarding</h1>
+      <h1><span class="grad-text">Support</span> &amp; Help</h1>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 24px;">
         <div class="glass-card" style="--d:1;padding:18px;">
           <h2 style="font-size:16px;">Email Support</h2>
@@ -401,31 +401,25 @@ footer.glass-footer {
           <p style="margin:0;"><a href="https://github.com/Arun-LLC/pr-guard-ai/issues" target="_blank" rel="noopener">Arun-LLC/pr-guard-ai/issues</a></p>
         </div>
         <div class="glass-card" style="--d:3;padding:18px;">
-          <h2 style="font-size:16px;">Install or Configure</h2>
-          <p style="margin:0;"><a href="https://github.com/apps/pr-guard-ai-by-arun-llc/installations/new">Manage App Installation →</a></p>
+          <h2 style="font-size:16px;">Manage Installation</h2>
+          <p style="margin:0;"><a href="https://github.com/apps/pr-guard-ai-by-arun-llc/installations/new">Configure Repositories →</a></p>
         </div>
       </div>
 
-      <h3>Marketplace Verification Checklist (Arun-LLC)</h3>
-      <ol>
-        <li>Deploy <code>Arun-LLC/pr-guard-ai</code> on HTTPS (<code>https://mcp.arunkhatua.me</code>).</li>
-        <li>Register &amp; install the GitHub App inside <code>Arun-LLC</code> via <a href="setup.html">1-Click Setup</a>.</li>
-        <li>In <code>Arun-LLC</code> Organization Settings: enforce 2FA, verify domain <code>arunkhatua.me</code> via DNS TXT, and complete Publisher Verification.</li>
-        <li>Point Marketplace listing URLs to:
-          <ul>
-            <li>Webhook URL: <code>https://mcp.arunkhatua.me/webhook</code></li>
-            <li>Privacy Policy: <code>https://mcp.arunkhatua.me/privacy.html</code></li>
-            <li>Terms of Service: <code>https://mcp.arunkhatua.me/terms.html</code></li>
-            <li>Support URL: <code>https://mcp.arunkhatua.me/support.html</code></li>
-          </ul>
-        </li>
-      </ol>
+      <h3>Common Questions</h3>
+      <ul>
+        <li><strong>How do I start scanning PRs?</strong> Install the app on your repo—no workflow YAML needed. Every new or updated PR is scanned automatically.</li>
+        <li><strong>How do I re-run a review?</strong> Comment <code>/review</code> or <code>@pr-guard</code> on the pull request, or push a new commit.</li>
+        <li><strong>How do I ignore generated files or tests?</strong> Add a <a href="docs.html"><code>.prguard.yml</code></a> file with <code>ignore_paths</code>.</li>
+        <li><strong>How is my code handled?</strong> Pull request diffs are scanned strictly in memory and never stored or used to train models. See <a href="privacy.html">Privacy Policy</a>.</li>
+      </ul>
     </div>
     
 
     <footer class="glass-footer">
       <span>© 2026 Arun LLC · PR Guard AI</span>
       <span>
+        <a href="docs.html">Docs</a> ·
         <a href="privacy.html">Privacy Policy</a> ·
         <a href="terms.html">Terms of Service</a> ·
         <a href="support.html">Support</a> ·
