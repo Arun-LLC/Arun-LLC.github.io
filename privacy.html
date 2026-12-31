@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Arun LLC (PR Guard AI)</title>
+  <style>
+    body { margin:0; font:16px/1.65 system-ui,sans-serif; background:#07111c; color:#eef6ff; }
+    .wrap { max-width:820px; margin:0 auto; padding:32px 20px 64px; }
+    a { color:#64e2cb; }
+    h1 { margin-top:0; }
+    h2 { margin-top:28px; color:#bae6fd; font-size:20px; }
+    p, li { color:#c8daec; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="index.html">← Back to PR Guard AI</a></p>
+    <h1>Privacy Policy</h1>
+    <p><strong>Effective date:</strong> December 31, 2026 · <strong>Publisher:</strong> Arun LLC</p>
+
+    <h2>1. Data We Access</h2>
+    <p>When installed on a GitHub repository, PR Guard AI reads only the metadata and pull request diff payloads sent for repositories you explicitly authorize, plus GitHub Marketplace subscription events (<code>marketplace_purchase</code>) needed to verify your active plan.</p>
+
+    <h2>2. How Data Is Used</h2>
+    <ul>
+      <li>Pull request diffs are analyzed in memory to detect potential secrets, bugs, and security issues and post review results back to the pull request.</li>
+      <li>Source code and diffs are <strong>never used to train AI models</strong> and are not shared with third parties except an explicitly configured LLM inference endpoint when AI review is enabled on a paid plan.</li>
+      <li>We store only your GitHub account/organization ID, active plan slug, unit count, and monthly check counter in our billing database.</li>
+    </ul>
+
+    <h2>3. Data Retention &amp; Deletion</h2>
+    <p>When you uninstall the GitHub App or cancel your Marketplace subscription, billing records can be deleted upon request by contacting support.</p>
+
+    <h2>4. Security</h2>
+    <p>All incoming GitHub webhook payloads are authenticated using HMAC-SHA256 (<code>X-Hub-Signature-256</code>), and communication uses HTTPS/TLS.</p>
+
+    <h2>5. Contact</h2>
+    <p>Privacy questions or deletion requests: <a href="mailto:khatua462@gmail.com">khatua462@gmail.com</a></p>
+  </div>
+</body>
+</html>

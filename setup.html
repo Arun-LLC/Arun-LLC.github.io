@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1-Click GitHub App Setup — Arun LLC</title>
+  <style>
+    body { margin:0; font:16px/1.65 system-ui,sans-serif; background:#07111c; color:#eef6ff; }
+    .wrap { max-width:780px; margin:0 auto; padding:32px 20px 64px; }
+    a { color:#64e2cb; }
+    label { display:block; font-weight:600; margin:14px 0 6px; }
+    input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(125,211,252,.25); background:#0f2033; color:#eef6ff; font:inherit; }
+    button { margin-top:18px; cursor:pointer; padding:11px 20px; border-radius:999px; border:0; background:linear-gradient(135deg,#64e2cb,#38bdf8); color:#05131f; font:inherit; font-weight:700; }
+    pre { background:#050c14; border:1px solid rgba(125,211,252,.18); padding:14px; border-radius:12px; overflow:auto; font-size:13px; color:#c8daec; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="index.html">← Back to PR Guard AI</a></p>
+    <h1>Register PR Guard AI in Arun-LLC (1-Click Manifest)</h1>
+    <p>Enter your deployed backend URL (from Render, Fly.io, Railway, etc.), then click the button below to create the GitHub App directly inside <strong>Arun-LLC</strong> with all required permissions and Marketplace webhooks pre-configured.</p>
+
+    <form id="manifestForm" action="https://github.com/organizations/Arun-LLC/settings/apps/new" method="post">
+      <label for="backendUrl">Deployed Webhook Base URL (HTTPS)</label>
+      <input id="backendUrl" type="url" value="https://pr-guard-ai.onrender.com" required />
+      <input id="manifestInput" type="hidden" name="manifest" value="" />
+      <button type="submit">Create GitHub App in Arun-LLC →</button>
+    </form>
+
+    <h3 style="margin-top:26px;">Generated GitHub App Manifest</h3>
+    <pre id="preview"></pre>
+  </div>
+
+  <script>
+    const urlInput = document.getElementById('backendUrl');
+    const manifestInput = document.getElementById('manifestInput');
+    const preview = document.getElementById('preview');
+
+    function syncManifest() {
+      const base = urlInput.value.replace(/\/+$/, '');
+      const manifest = {
+        name: "PR Guard AI by Arun LLC",
+        url: "https://arun-llc.github.io/",
+        hook_attributes: {
+          url: base + "/webhook",
+          active: true
+        },
+        redirect_url: "https://arun-llc.github.io/support.html",
+        callback_urls: ["https://arun-llc.github.io/support.html"],
+        setup_url: "https://arun-llc.github.io/support.html",
+        public: true,
+        default_permissions: {
+          checks: "write",
+          pull_requests: "write",
+          contents: "read",
+          metadata: "read"
+        },
+        default_events: [
+          "pull_request",
+          "marketplace_purchase"
+        ]
+      };
+      const json = JSON.stringify(manifest, null, 2);
+      manifestInput.value = JSON.stringify(manifest);
+      preview.textContent = json;
+    }
+
+    urlInput.addEventListener('input', syncManifest);
+    syncManifest();
+  </script>
+</body>
+</html>

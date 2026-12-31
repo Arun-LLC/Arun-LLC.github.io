@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PR Guard AI — Automated Code Review &amp; Secret Guard | Arun LLC</title>
+  <meta name="description" content="GitHub App by Arun LLC for automated PR diff review, secret detection, and static bug checks with GitHub Marketplace billing." />
+  <style>
+    :root { --bg:#07111c; --card:#0f2033; --border:rgba(125,211,252,.18); --text:#eef6ff; --muted:#9cb6cf; --accent:#64e2cb; --accent2:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(1000px 500px at 15% -10%, rgba(56,189,248,.16), transparent 60%), var(--bg); color:var(--text); }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .wrap { max-width:1060px; margin:0 auto; padding:24px 20px 64px; }
+    header { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding-bottom:20px; border-bottom:1px solid var(--border); }
+    nav { display:flex; gap:16px; flex-wrap:wrap; font-weight:600; font-size:14.5px; }
+    .hero { padding:46px 0 28px; }
+    h1 { font-size:clamp(30px,5vw,48px); line-height:1.12; letter-spacing:-.03em; margin:0 0 14px; }
+    .lead { color:#c8daec; font-size:18px; max-width:66ch; margin:0 0 24px; }
+    .cta { display:flex; gap:12px; flex-wrap:wrap; }
+    .btn { display:inline-block; padding:11px 18px; border-radius:999px; font-weight:700; font-size:14.5px; border:1px solid var(--border); background:var(--card); color:var(--text); }
+    .btn.primary { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#05131f; border:0; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:28px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; }
+    .card h2 { font-size:19px; margin:0 0 8px; }
+    .card p, .card li { color:#bfd3e6; font-size:14.5px; }
+    .price { font-size:28px; font-weight:800; color:var(--accent); margin:8px 0; }
+    footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <strong>Arun LLC · PR Guard AI</strong>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="setup.html">1-Click App Setup</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/Arun-LLC/pr-guard-ai">Source ↗</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Catch bugs &amp; leaked secrets on every pull request</h1>
+      <p class="lead">
+        <strong>PR Guard AI</strong> by Arun LLC integrates with GitHub via Check Runs and PR reviews—combining instant deterministic secret/bug scanning with optional AI diff analysis and GitHub Marketplace billing.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="setup.html">Register GitHub App in Arun-LLC →</a>
+        <a class="btn" href="https://github.com/Arun-LLC/pr-guard-ai">View Backend Repo</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Secret &amp; Vulnerability Scan</h2>
+        <p>Detects hardcoded AWS, GitHub, OpenAI, Anthropic, Hugging Face, Slack, and private keys plus unsafe Python/JS sinks (<code>eval</code>, <code>exec</code>, SQL concatenation) on every PR diff.</p>
+      </div>
+      <div class="card">
+        <h2>Optional AI Diff Review</h2>
+        <p>Pairs deterministic static checks with OpenAI-compatible diff review comments—falling back gracefully offline when no LLM key is configured.</p>
+      </div>
+      <div class="card">
+        <h2>GitHub Marketplace Ready</h2>
+        <p>Verifies <code>X-Hub-Signature-256</code> webhooks, tracks <code>marketplace_purchase</code> lifecycle events, and enforces monthly per-plan PR quotas automatically.</p>
+      </div>
+    </section>
+
+    <h2 style="margin-top:40px;">Marketplace Plans</h2>
+    <section class="grid">
+      <div class="card">
+        <h2>Free</h2>
+        <div class="price">$0 <span style="font-size:14px;color:var(--muted)">/ month</span></div>
+        <ul>
+          <li>50 PR scans / month</li>
+          <li>Secret leak &amp; static bug checks</li>
+          <li>Public &amp; private repositories</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Pro</h2>
+        <div class="price">$19 <span style="font-size:14px;color:var(--muted)">/ month</span></div>
+        <ul>
+          <li>500 PR reviews / month</li>
+          <li>AI diff summary + inline bug hints</li>
+          <li>Check Run annotations</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Team (Per Seat)</h2>
+        <div class="price">$12 <span style="font-size:14px;color:var(--muted)">/ user / mo</span></div>
+        <ul>
+          <li>2,500+ PR reviews / month</li>
+          <li>Organization-wide enforcement</li>
+          <li>Priority email support</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Arun LLC</span>
+      <span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="support.html">Support</a></span>
+    </footer>
+  </div>
+</body>
+</html>
