@@ -37,5 +37,13 @@
       </li>
     </ol>
   </div>
+  <script>
+    (function () {
+      const code = new URLSearchParams(window.location.search).get('code');
+      if (code) {
+        window.location.replace('https://pr-guard.40.82.138.21.sslip.io/manifest/callback?code=' + encodeURIComponent(code));
+      }
+    })();
+  </script>
 </body>
 </html>
