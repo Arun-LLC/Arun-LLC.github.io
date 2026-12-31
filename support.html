@@ -16,6 +16,10 @@
 <body>
   <div class="wrap">
     <p><a href="index.html">← Back to PR Guard AI</a></p>
+    <div id="installBanner" class="box" style="display:none;border-color:#64e2cb;background:#0a2a2f;">
+      <p style="margin:0;color:#eef6ff;"><strong id="installTitle">PR Guard AI Installed!</strong></p>
+      <p id="installDetails" style="margin:8px 0 0;color:#c8daec;"></p>
+    </div>
     <h1>Support</h1>
     <div class="box">
       <p><strong>Email support:</strong> <a href="mailto:khatua462@gmail.com">khatua462@gmail.com</a></p>
@@ -39,9 +43,19 @@
   </div>
   <script>
     (function () {
-      const code = new URLSearchParams(window.location.search).get('code');
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
       if (code) {
         window.location.replace('https://pr-guard.40.82.138.21.sslip.io/manifest/callback?code=' + encodeURIComponent(code));
+        return;
+      }
+      const installId = params.get('installation_id');
+      if (installId) {
+        const action = params.get('setup_action') || 'install';
+        document.getElementById('installBanner').style.display = 'block';
+        document.getElementById('installTitle').textContent = 'PR Guard AI Installed Successfully (ID: ' + installId + ')';
+        document.getElementById('installDetails').textContent =
+          'Setup action: ' + action + '. Open or update any Pull Request in your selected repositories and PR Guard AI will automatically scan the diff, post a review comment, and report a Check Run.';
       }
     })();
   </script>
