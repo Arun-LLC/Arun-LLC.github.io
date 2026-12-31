@@ -4,105 +4,514 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>PR Guard AI — Automated Code Review &amp; Secret Guard | Arun LLC</title>
-  <meta name="description" content="GitHub App by Arun LLC for automated PR diff review, secret detection, and static bug checks with GitHub Marketplace billing." />
+  <meta name="description" content="GitHub App by Arun LLC for automated PR diff review, secret detection, and static bug checks." />
   <style>
-    :root { --bg:#07111c; --card:#0f2033; --border:rgba(125,211,252,.18); --text:#eef6ff; --muted:#9cb6cf; --accent:#64e2cb; --accent2:#38bdf8; }
-    * { box-sizing:border-box; }
-    body { margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(1000px 500px at 15% -10%, rgba(56,189,248,.16), transparent 60%), var(--bg); color:var(--text); }
-    a { color:var(--accent); text-decoration:none; }
-    a:hover { text-decoration:underline; }
-    .wrap { max-width:1060px; margin:0 auto; padding:24px 20px 64px; }
-    header { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding-bottom:20px; border-bottom:1px solid var(--border); }
-    nav { display:flex; gap:16px; flex-wrap:wrap; font-weight:600; font-size:14.5px; }
-    .hero { padding:46px 0 28px; }
-    h1 { font-size:clamp(30px,5vw,48px); line-height:1.12; letter-spacing:-.03em; margin:0 0 14px; }
-    .lead { color:#c8daec; font-size:18px; max-width:66ch; margin:0 0 24px; }
-    .cta { display:flex; gap:12px; flex-wrap:wrap; }
-    .btn { display:inline-block; padding:11px 18px; border-radius:999px; font-weight:700; font-size:14.5px; border:1px solid var(--border); background:var(--card); color:var(--text); }
-    .btn.primary { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#05131f; border:0; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:28px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; }
-    .card h2 { font-size:19px; margin:0 0 8px; }
-    .card p, .card li { color:#bfd3e6; font-size:14.5px; }
-    .price { font-size:28px; font-weight:800; color:var(--accent); margin:8px 0; }
-    footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-  </style>
+:root {
+  --bg: #040914;
+  --bg-deep: #071224;
+  --glass: rgba(13, 27, 46, 0.56);
+  --glass-strong: rgba(16, 33, 56, 0.72);
+  --border: rgba(148, 210, 255, 0.18);
+  --border-bright: rgba(100, 226, 203, 0.42);
+  --text: #eef6ff;
+  --muted: #9eb7d2;
+  --accent: #64e2cb;
+  --accent2: #38bdf8;
+  --accent3: #818cf8;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font: 16px/1.65 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--bg) 0%, var(--bg-deep) 55%, #06101f 100%);
+  overflow-x: hidden;
+  position: relative;
+}
+a { color: var(--accent); text-decoration: none; transition: color .2s ease; }
+a:hover { color: #9cf5e4; }
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+code {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  padding: 2px 7px;
+  border-radius: 7px;
+  font-size: 0.9em;
+}
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(125, 211, 252, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 211, 252, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 20%, black 25%, transparent 80%);
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.45;
+  will-change: transform;
+}
+.orb-1 {
+  width: 520px; height: 520px;
+  top: -140px; left: -120px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.55), transparent 70%);
+  animation: orbFloat1 18s ease-in-out infinite alternate;
+}
+.orb-2 {
+  width: 460px; height: 460px;
+  top: 22%; right: -120px;
+  background: radial-gradient(circle, rgba(100, 226, 203, 0.45), transparent 70%);
+  animation: orbFloat2 22s ease-in-out infinite alternate;
+}
+.orb-3 {
+  width: 500px; height: 500px;
+  bottom: -180px; left: 28%;
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.35), transparent 70%);
+  animation: orbFloat3 26s ease-in-out infinite alternate;
+}
+@keyframes orbFloat1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(90px, 60px, 0) scale(1.12); }
+}
+@keyframes orbFloat2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-85px, 75px, 0) scale(0.92); }
+}
+@keyframes orbFloat3 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(60px, -70px, 0) scale(1.08); }
+}
+@keyframes glassRise {
+  0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.985); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(100, 226, 203, 0.6); }
+  50% { box-shadow: 0 0 0 8px rgba(100, 226, 203, 0); }
+}
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 20px 72px;
+}
+.nav-wrap {
+  position: sticky;
+  top: 14px;
+  z-index: 40;
+  margin-bottom: 28px;
+}
+header.glass-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  border-radius: 18px;
+  background: rgba(10, 22, 39, 0.66);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 36px rgba(0, 0, 0, 0.38);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.brand-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+nav.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+nav.nav-links a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+nav.nav-links a:hover,
+nav.nav-links a.active {
+  color: var(--text);
+  background: rgba(125, 211, 252, 0.14);
+}
+nav.nav-links a.active {
+  border: 1px solid rgba(100, 226, 203, 0.35);
+  color: var(--accent);
+}
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 24px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 20px 50px rgba(0, 0, 0, 0.42);
+  transition: transform .32s cubic-bezier(.22, .61, .36, 1), border-color .32s ease, box-shadow .32s ease;
+  animation: glassRise .65s cubic-bezier(.22, .61, .36, 1) both;
+  animation-delay: calc(var(--d, 0) * 80ms);
+}
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(100, 226, 203, 0.13), transparent 60%);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.glass-card::after {
+  content: "";
+  position: absolute;
+  top: -120%;
+  left: -60%;
+  width: 60%;
+  height: 300%;
+  transform: rotate(24deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transition: transform .7s ease;
+  pointer-events: none;
+}
+.glass-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-bright);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 26px 60px rgba(0, 0, 0, 0.55);
+}
+.glass-card:hover::before { opacity: 1; }
+.glass-card:hover::after { transform: translateX(260%) rotate(24deg); }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  background: rgba(100, 226, 203, 0.12);
+  border: 1px solid rgba(100, 226, 203, 0.35);
+  color: var(--accent);
+}
+.pill-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+h1 {
+  font-size: clamp(30px, 4.8vw, 50px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 16px 0 14px;
+}
+.grad-text {
+  background: linear-gradient(120deg, #eef6ff 10%, #64e2cb 55%, #38bdf8 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lead { color: #c9dcef; font-size: 17.5px; max-width: 64ch; margin: 0 0 24px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14.5px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: rgba(16, 33, 56, 0.7);
+  color: var(--text);
+  backdrop-filter: blur(12px);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-bright);
+  color: var(--text);
+}
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #04121e;
+  border: 0;
+  box-shadow: 0 8px 26px rgba(56, 189, 248, 0.28);
+}
+.btn.primary:hover {
+  color: #04121e;
+  box-shadow: 0 12px 34px rgba(100, 226, 203, 0.38);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+  align-items: stretch;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+.section-title {
+  margin: 44px 0 14px;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+.glass-card h2 { font-size: 19px; margin: 0 0 8px; }
+.glass-card h3 { font-size: 17px; margin: 22px 0 8px; color: #bae6fd; }
+.glass-card p, .glass-card li { color: #c4d9ed; font-size: 15px; }
+.price { font-size: 32px; font-weight: 800; color: var(--accent); margin: 8px 0; }
+.terminal {
+  background: rgba(5, 11, 20, 0.72);
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  border-radius: 14px;
+  padding: 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #d6e6f7;
+}
+.term-dots { display: flex; gap: 6px; margin-bottom: 10px; }
+.term-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(158, 183, 210, 0.35); }
+.term-dots span:nth-child(1) { background: #fb7185; }
+.term-dots span:nth-child(2) { background: #fbbf24; }
+.term-dots span:nth-child(3) { background: #34d399; }
+label { display: block; font-weight: 600; margin: 14px 0 6px; }
+input[type="url"], input[type="text"] {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  background: rgba(5, 12, 22, 0.72);
+  color: var(--text);
+  font: inherit;
+}
+pre.manifest-pre {
+  background: rgba(5, 12, 22, 0.78);
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  padding: 14px;
+  border-radius: 14px;
+  overflow: auto;
+  font-size: 13px;
+  color: #c8daec;
+}
+footer.glass-footer {
+  margin-top: 48px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: rgba(10, 22, 39, 0.5);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  color: var(--muted);
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
 </head>
 <body>
+  <div class="bg-scene" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
   <div class="wrap">
-    <header>
-      <strong>Arun LLC · PR Guard AI</strong>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="setup.html">1-Click App Setup</a>
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="https://github.com/Arun-LLC/pr-guard-ai">Source ↗</a>
-      </nav>
-    </header>
+    <div class="nav-wrap">
+      <header class="glass-nav">
+        <a class="brand" href="./">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>PR Guard AI · Arun LLC</span>
+        </a>
+        <nav class="nav-links">
+          <a href="./" class="active">Home</a>
+          <a href="setup.html">1-Click Setup</a>
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="https://github.com/Arun-LLC/pr-guard-ai" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn primary" style="padding:7px 14px;font-size:13.5px;" href="https://github.com/apps/pr-guard-ai-by-arun-llc/installations/new">Install App</a>
+        </nav>
+      </header>
+    </div>
 
-    <section class="hero">
-      <h1>Catch bugs &amp; leaked secrets on every pull request</h1>
-      <p class="lead">
-        <strong>PR Guard AI</strong> by Arun LLC integrates with GitHub via Check Runs and PR reviews—combining instant deterministic secret/bug scanning with optional AI diff analysis and GitHub Marketplace billing.
-      </p>
-      <div class="cta">
-        <a class="btn primary" href="setup.html">Register GitHub App in Arun-LLC →</a>
-        <a class="btn" href="https://github.com/Arun-LLC/pr-guard-ai">View Backend Repo</a>
+    
+    <section class="hero-grid">
+      <div class="glass-card" style="--d:0;">
+        <span class="pill"><span class="pill-dot"></span>Connected &amp; Running on mcp.arunkhatua.me</span>
+        <h1><span class="grad-text">Catch bugs &amp; leaked secrets</span> on every pull request</h1>
+        <p class="lead">
+          <strong>PR Guard AI</strong> by Arun LLC integrates with GitHub via Check Runs and PR comments—combining instant deterministic secret/vulnerability scanning with optional AI diff review and GitHub Marketplace billing.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/apps/pr-guard-ai-by-arun-llc/installations/new">Install GitHub App →</a>
+          <a class="btn" href="#plans">View Plans</a>
+          <a class="btn" href="setup.html">1-Click Setup</a>
+        </div>
+      </div>
+
+      <div class="glass-card" style="--d:1;">
+        <h2 style="margin-bottom:12px;">Live Diff Guard Preview</h2>
+        <div class="terminal" id="demoTerminal">
+          <div class="term-dots"><span></span><span></span><span></span></div>
+          <div id="demoLines">
+            <div><span style="color:#64e2cb;">$</span> webhook POST /webhook (pull_request.opened)</div>
+            <div style="color:#fbbf24;">! [critical] Possible AWS Access Key exposed in diff</div>
+            <div style="color:#38bdf8;">! [high] Unsafe subprocess shell=True sink in main.py</div>
+            <div style="color:#a7f3d0;">✓ Check Run posted: action_required · 2 findings</div>
+          </div>
+        </div>
+        <p style="margin:14px 0 0;font-size:13.5px;color:var(--muted);">
+          HMAC-SHA256 verified webhooks · SQLite monthly quota tracking · Zero training on your private diffs.
+        </p>
       </div>
     </section>
 
-    <section class="grid">
-      <div class="card">
-        <h2>Secret &amp; Vulnerability Scan</h2>
-        <p>Detects hardcoded AWS, GitHub, OpenAI, Anthropic, Hugging Face, Slack, and private keys plus unsafe Python/JS sinks (<code>eval</code>, <code>exec</code>, SQL concatenation) on every PR diff.</p>
+    <h2 class="section-title">How PR Guard AI Works</h2>
+    <section class="grid-3">
+      <div class="glass-card" style="--d:2;">
+        <h2>1. Secret &amp; Vulnerability Scan</h2>
+        <p>Flags AWS, GitHub, OpenAI, Anthropic, Hugging Face, Slack, and private keys plus unsafe sinks (<code>eval</code>, <code>exec</code>, <code>shell=True</code>, SQL concatenation) on every PR diff.</p>
       </div>
-      <div class="card">
-        <h2>Optional AI Diff Review</h2>
-        <p>Pairs deterministic static checks with OpenAI-compatible diff review comments—falling back gracefully offline when no LLM key is configured.</p>
+      <div class="glass-card" style="--d:3;">
+        <h2>2. AI Diff Review (Pro &amp; Team)</h2>
+        <p>Combines deterministic static rules with concise AI review guidance—falling back cleanly offline when no LLM key is configured.</p>
       </div>
-      <div class="card">
-        <h2>GitHub Marketplace Ready</h2>
-        <p>Verifies <code>X-Hub-Signature-256</code> webhooks, tracks <code>marketplace_purchase</code> lifecycle events, and enforces monthly per-plan PR quotas automatically.</p>
+      <div class="glass-card" style="--d:4;">
+        <h2>3. GitHub Marketplace Billing</h2>
+        <p>Validates <code>X-Hub-Signature-256</code> webhooks, syncs <code>marketplace_purchase</code> events (<code>purchased</code>, <code>changed</code>, <code>cancelled</code>), and enforces per-plan monthly quotas.</p>
       </div>
     </section>
 
-    <h2 style="margin-top:40px;">Marketplace Plans</h2>
-    <section class="grid">
-      <div class="card">
+    <h2 class="section-title" id="plans">Marketplace Plans</h2>
+    <section class="grid-3">
+      <div class="glass-card" style="--d:2;">
         <h2>Free</h2>
-        <div class="price">$0 <span style="font-size:14px;color:var(--muted)">/ month</span></div>
+        <div class="price">$0 <span style="font-size:14px;color:var(--muted);font-weight:500;">/ month</span></div>
         <ul>
           <li>50 PR scans / month</li>
           <li>Secret leak &amp; static bug checks</li>
           <li>Public &amp; private repositories</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="glass-card" style="--d:3;border-color:rgba(100,226,203,0.42);">
+        <span class="pill" style="margin-bottom:10px;">Most Popular</span>
         <h2>Pro</h2>
-        <div class="price">$19 <span style="font-size:14px;color:var(--muted)">/ month</span></div>
+        <div class="price">$19 <span style="font-size:14px;color:var(--muted);font-weight:500;">/ month</span></div>
         <ul>
           <li>500 PR reviews / month</li>
-          <li>AI diff summary + inline bug hints</li>
+          <li>AI diff summary + inline hints</li>
           <li>Check Run annotations</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="glass-card" style="--d:4;">
         <h2>Team (Per Seat)</h2>
-        <div class="price">$12 <span style="font-size:14px;color:var(--muted)">/ user / mo</span></div>
+        <div class="price">$12 <span style="font-size:14px;color:var(--muted);font-weight:500;">/ user / mo</span></div>
         <ul>
-          <li>2,500+ PR reviews / month</li>
-          <li>Organization-wide enforcement</li>
+          <li>2,500 base + 500/seat PR reviews / mo</li>
+          <li>Organization-wide protection</li>
           <li>Priority email support</li>
         </ul>
       </div>
     </section>
+    
 
-    <footer>
-      <span>© 2026 Arun LLC</span>
-      <span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="support.html">Support</a></span>
+    <footer class="glass-footer">
+      <span>© 2026 Arun LLC · PR Guard AI</span>
+      <span>
+        <a href="privacy.html">Privacy Policy</a> ·
+        <a href="terms.html">Terms of Service</a> ·
+        <a href="support.html">Support</a> ·
+        <a href="https://mcp.arunkhatua.me/health">Status JSON</a>
+      </span>
     </footer>
   </div>
+  
+<script>
+  (function () {
+    document.querySelectorAll('.glass-card').forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+    });
+  })();
+</script>
+
+  
+    <script>
+      (function () {
+        const frames = [
+          [
+            '<span style="color:#64e2cb;">$</span> webhook POST /webhook (pull_request.opened)',
+            '<span style="color:#fbbf24;">! [critical]</span> Possible AWS Access Key exposed in diff',
+            '<span style="color:#38bdf8;">! [high]</span> Unsafe subprocess shell=True sink in main.py',
+            '<span style="color:#a7f3d0;">✓ Check Run posted:</span> action_required · 2 findings'
+          ],
+          [
+            '<span style="color:#64e2cb;">$</span> webhook POST /webhook (marketplace_purchase.purchased)',
+            '<span style="color:#38bdf8;">• Account synced:</span> plan=pro · quota=500/mo · ai=true',
+            '<span style="color:#c4b5fd;">✦ AI Summary:</span> Suggested parameterized SQL query on line 42',
+            '<span style="color:#a7f3d0;">✓ Review posted:</span> success · 142ms'
+          ]
+        ];
+        let idx = 0;
+        const target = document.getElementById('demoLines');
+        setInterval(function () {
+          idx = (idx + 1) % frames.length;
+          target.innerHTML = frames[idx].map(function (line) {
+            return '<div>' + line + '</div>';
+          }).join('');
+        }, 4200);
+      })();
+    </script>
+    
 </body>
 </html>

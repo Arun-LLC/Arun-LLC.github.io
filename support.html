@@ -4,60 +4,467 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Support — Arun LLC (PR Guard AI)</title>
+  <meta name="description" content="Support contact, issue tracker, and Marketplace onboarding for PR Guard AI by Arun LLC." />
   <style>
-    body { margin:0; font:16px/1.65 system-ui,sans-serif; background:#07111c; color:#eef6ff; }
-    .wrap { max-width:820px; margin:0 auto; padding:32px 20px 64px; }
-    a { color:#64e2cb; }
-    code { background:rgba(56,189,248,.14); padding:2px 6px; border-radius:6px; }
-    .box { background:#0f2033; border:1px solid rgba(125,211,252,.18); border-radius:14px; padding:18px; margin-top:18px; }
-    p, li { color:#c8daec; }
-  </style>
+:root {
+  --bg: #040914;
+  --bg-deep: #071224;
+  --glass: rgba(13, 27, 46, 0.56);
+  --glass-strong: rgba(16, 33, 56, 0.72);
+  --border: rgba(148, 210, 255, 0.18);
+  --border-bright: rgba(100, 226, 203, 0.42);
+  --text: #eef6ff;
+  --muted: #9eb7d2;
+  --accent: #64e2cb;
+  --accent2: #38bdf8;
+  --accent3: #818cf8;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font: 16px/1.65 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--bg) 0%, var(--bg-deep) 55%, #06101f 100%);
+  overflow-x: hidden;
+  position: relative;
+}
+a { color: var(--accent); text-decoration: none; transition: color .2s ease; }
+a:hover { color: #9cf5e4; }
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+code {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  padding: 2px 7px;
+  border-radius: 7px;
+  font-size: 0.9em;
+}
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(125, 211, 252, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 211, 252, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 20%, black 25%, transparent 80%);
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.45;
+  will-change: transform;
+}
+.orb-1 {
+  width: 520px; height: 520px;
+  top: -140px; left: -120px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.55), transparent 70%);
+  animation: orbFloat1 18s ease-in-out infinite alternate;
+}
+.orb-2 {
+  width: 460px; height: 460px;
+  top: 22%; right: -120px;
+  background: radial-gradient(circle, rgba(100, 226, 203, 0.45), transparent 70%);
+  animation: orbFloat2 22s ease-in-out infinite alternate;
+}
+.orb-3 {
+  width: 500px; height: 500px;
+  bottom: -180px; left: 28%;
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.35), transparent 70%);
+  animation: orbFloat3 26s ease-in-out infinite alternate;
+}
+@keyframes orbFloat1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(90px, 60px, 0) scale(1.12); }
+}
+@keyframes orbFloat2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-85px, 75px, 0) scale(0.92); }
+}
+@keyframes orbFloat3 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(60px, -70px, 0) scale(1.08); }
+}
+@keyframes glassRise {
+  0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.985); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(100, 226, 203, 0.6); }
+  50% { box-shadow: 0 0 0 8px rgba(100, 226, 203, 0); }
+}
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 20px 72px;
+}
+.nav-wrap {
+  position: sticky;
+  top: 14px;
+  z-index: 40;
+  margin-bottom: 28px;
+}
+header.glass-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  border-radius: 18px;
+  background: rgba(10, 22, 39, 0.66);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 36px rgba(0, 0, 0, 0.38);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.brand-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+nav.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+nav.nav-links a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+nav.nav-links a:hover,
+nav.nav-links a.active {
+  color: var(--text);
+  background: rgba(125, 211, 252, 0.14);
+}
+nav.nav-links a.active {
+  border: 1px solid rgba(100, 226, 203, 0.35);
+  color: var(--accent);
+}
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 24px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 20px 50px rgba(0, 0, 0, 0.42);
+  transition: transform .32s cubic-bezier(.22, .61, .36, 1), border-color .32s ease, box-shadow .32s ease;
+  animation: glassRise .65s cubic-bezier(.22, .61, .36, 1) both;
+  animation-delay: calc(var(--d, 0) * 80ms);
+}
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(100, 226, 203, 0.13), transparent 60%);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.glass-card::after {
+  content: "";
+  position: absolute;
+  top: -120%;
+  left: -60%;
+  width: 60%;
+  height: 300%;
+  transform: rotate(24deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transition: transform .7s ease;
+  pointer-events: none;
+}
+.glass-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-bright);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 26px 60px rgba(0, 0, 0, 0.55);
+}
+.glass-card:hover::before { opacity: 1; }
+.glass-card:hover::after { transform: translateX(260%) rotate(24deg); }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  background: rgba(100, 226, 203, 0.12);
+  border: 1px solid rgba(100, 226, 203, 0.35);
+  color: var(--accent);
+}
+.pill-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+h1 {
+  font-size: clamp(30px, 4.8vw, 50px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 16px 0 14px;
+}
+.grad-text {
+  background: linear-gradient(120deg, #eef6ff 10%, #64e2cb 55%, #38bdf8 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lead { color: #c9dcef; font-size: 17.5px; max-width: 64ch; margin: 0 0 24px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14.5px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: rgba(16, 33, 56, 0.7);
+  color: var(--text);
+  backdrop-filter: blur(12px);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-bright);
+  color: var(--text);
+}
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #04121e;
+  border: 0;
+  box-shadow: 0 8px 26px rgba(56, 189, 248, 0.28);
+}
+.btn.primary:hover {
+  color: #04121e;
+  box-shadow: 0 12px 34px rgba(100, 226, 203, 0.38);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+  align-items: stretch;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+.section-title {
+  margin: 44px 0 14px;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+.glass-card h2 { font-size: 19px; margin: 0 0 8px; }
+.glass-card h3 { font-size: 17px; margin: 22px 0 8px; color: #bae6fd; }
+.glass-card p, .glass-card li { color: #c4d9ed; font-size: 15px; }
+.price { font-size: 32px; font-weight: 800; color: var(--accent); margin: 8px 0; }
+.terminal {
+  background: rgba(5, 11, 20, 0.72);
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  border-radius: 14px;
+  padding: 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #d6e6f7;
+}
+.term-dots { display: flex; gap: 6px; margin-bottom: 10px; }
+.term-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(158, 183, 210, 0.35); }
+.term-dots span:nth-child(1) { background: #fb7185; }
+.term-dots span:nth-child(2) { background: #fbbf24; }
+.term-dots span:nth-child(3) { background: #34d399; }
+label { display: block; font-weight: 600; margin: 14px 0 6px; }
+input[type="url"], input[type="text"] {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  background: rgba(5, 12, 22, 0.72);
+  color: var(--text);
+  font: inherit;
+}
+pre.manifest-pre {
+  background: rgba(5, 12, 22, 0.78);
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  padding: 14px;
+  border-radius: 14px;
+  overflow: auto;
+  font-size: 13px;
+  color: #c8daec;
+}
+footer.glass-footer {
+  margin-top: 48px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: rgba(10, 22, 39, 0.5);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  color: var(--muted);
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
 </head>
 <body>
+  <div class="bg-scene" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
   <div class="wrap">
-    <p><a href="index.html">← Back to PR Guard AI</a></p>
-    <div id="installBanner" class="box" style="display:none;border-color:#64e2cb;background:#0a2a2f;">
-      <p style="margin:0;color:#eef6ff;"><strong id="installTitle">PR Guard AI Installed!</strong></p>
-      <p id="installDetails" style="margin:8px 0 0;color:#c8daec;"></p>
-    </div>
-    <h1>Support</h1>
-    <div class="box">
-      <p><strong>Email support:</strong> <a href="mailto:khatua462@gmail.com">khatua462@gmail.com</a></p>
-      <p><strong>Bug reports &amp; issues:</strong> <a href="https://github.com/Arun-LLC/pr-guard-ai/issues">github.com/Arun-LLC/pr-guard-ai/issues</a></p>
-      <p><strong>Setup guide:</strong> <a href="setup.html">1-Click GitHub App Registration</a></p>
+    <div class="nav-wrap">
+      <header class="glass-nav">
+        <a class="brand" href="./">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>PR Guard AI · Arun LLC</span>
+        </a>
+        <nav class="nav-links">
+          <a href="./">Home</a>
+          <a href="setup.html">1-Click Setup</a>
+          <a href="support.html" class="active">Support</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="https://github.com/Arun-LLC/pr-guard-ai" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn primary" style="padding:7px 14px;font-size:13.5px;" href="https://github.com/apps/pr-guard-ai-by-arun-llc/installations/new">Install App</a>
+        </nav>
+      </header>
     </div>
 
-    <h2 style="margin-top:28px;">Marketplace Verification Checklist (Arun-LLC)</h2>
-    <ol>
-      <li>Deploy the <code>Arun-LLC/pr-guard-ai</code> FastAPI service (Render, Fly.io, Railway, or VPS with HTTPS) to get your public webhook URL.</li>
-      <li>Open <a href="setup.html">1-Click App Setup</a> to create the GitHub App inside <code>Arun-LLC</code>.</li>
-      <li>In <code>Arun-LLC</code> Organization Settings: enforce 2FA, verify a domain/email, and complete Publisher Verification.</li>
-      <li>Create the Marketplace listing pointing to:
-        <ul>
-          <li>Privacy Policy: <code>https://arun-llc.github.io/privacy.html</code></li>
-          <li>Terms of Service: <code>https://arun-llc.github.io/terms.html</code></li>
-          <li>Support URL: <code>https://arun-llc.github.io/support.html</code></li>
-        </ul>
-      </li>
-    </ol>
+    
+    <div id="installBanner" class="glass-card" style="display:none;--d:0;margin-bottom:20px;border-color:rgba(100,226,203,0.55);background:rgba(10,42,47,0.68);">
+      <span class="pill" style="margin-bottom:10px;"><span class="pill-dot"></span>Installation Active</span>
+      <h2 id="installTitle" style="margin:4px 0 8px;">PR Guard AI Installed Successfully</h2>
+      <p id="installDetails" style="margin:0;"></p>
+    </div>
+
+    <div class="glass-card" style="--d:0;max-width:860px;margin:0 auto;">
+      <span class="pill"><span class="pill-dot"></span>Customer Support</span>
+      <h1><span class="grad-text">Support</span> &amp; Onboarding</h1>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 24px;">
+        <div class="glass-card" style="--d:1;padding:18px;">
+          <h2 style="font-size:16px;">Email Support</h2>
+          <p style="margin:0;"><a href="mailto:khatua462@gmail.com">khatua462@gmail.com</a></p>
+        </div>
+        <div class="glass-card" style="--d:2;padding:18px;">
+          <h2 style="font-size:16px;">Bug Reports &amp; Issues</h2>
+          <p style="margin:0;"><a href="https://github.com/Arun-LLC/pr-guard-ai/issues" target="_blank" rel="noopener">Arun-LLC/pr-guard-ai/issues</a></p>
+        </div>
+        <div class="glass-card" style="--d:3;padding:18px;">
+          <h2 style="font-size:16px;">Install or Configure</h2>
+          <p style="margin:0;"><a href="https://github.com/apps/pr-guard-ai-by-arun-llc/installations/new">Manage App Installation →</a></p>
+        </div>
+      </div>
+
+      <h3>Marketplace Verification Checklist (Arun-LLC)</h3>
+      <ol>
+        <li>Deploy <code>Arun-LLC/pr-guard-ai</code> on HTTPS (<code>https://mcp.arunkhatua.me</code>).</li>
+        <li>Register &amp; install the GitHub App inside <code>Arun-LLC</code> via <a href="setup.html">1-Click Setup</a>.</li>
+        <li>In <code>Arun-LLC</code> Organization Settings: enforce 2FA, verify domain <code>arunkhatua.me</code> via DNS TXT, and complete Publisher Verification.</li>
+        <li>Point Marketplace listing URLs to:
+          <ul>
+            <li>Webhook URL: <code>https://mcp.arunkhatua.me/webhook</code></li>
+            <li>Privacy Policy: <code>https://mcp.arunkhatua.me/privacy.html</code></li>
+            <li>Terms of Service: <code>https://mcp.arunkhatua.me/terms.html</code></li>
+            <li>Support URL: <code>https://mcp.arunkhatua.me/support.html</code></li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+    
+
+    <footer class="glass-footer">
+      <span>© 2026 Arun LLC · PR Guard AI</span>
+      <span>
+        <a href="privacy.html">Privacy Policy</a> ·
+        <a href="terms.html">Terms of Service</a> ·
+        <a href="support.html">Support</a> ·
+        <a href="https://mcp.arunkhatua.me/health">Status JSON</a>
+      </span>
+    </footer>
   </div>
-  <script>
-    (function () {
-      const params = new URLSearchParams(window.location.search);
-      const code = params.get('code');
-      if (code) {
-        window.location.replace('https://mcp.arunkhatua.me/manifest/callback?code=' + encodeURIComponent(code));
-        return;
-      }
-      const installId = params.get('installation_id');
-      if (installId) {
-        const action = params.get('setup_action') || 'install';
-        document.getElementById('installBanner').style.display = 'block';
-        document.getElementById('installTitle').textContent = 'PR Guard AI Installed Successfully (ID: ' + installId + ')';
-        document.getElementById('installDetails').textContent =
-          'Setup action: ' + action + '. Open or update any Pull Request in your selected repositories and PR Guard AI will automatically scan the diff, post a review comment, and report a Check Run.';
-      }
-    })();
-  </script>
+  
+<script>
+  (function () {
+    document.querySelectorAll('.glass-card').forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+    });
+  })();
+</script>
+
+  
+    <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('code');
+        if (code) {
+          window.location.replace('https://mcp.arunkhatua.me/manifest/callback?code=' + encodeURIComponent(code));
+          return;
+        }
+        const installId = params.get('installation_id');
+        if (installId) {
+          const action = params.get('setup_action') || 'install';
+          document.getElementById('installBanner').style.display = 'block';
+          document.getElementById('installTitle').textContent = 'PR Guard AI Installed Successfully (ID: ' + installId + ')';
+          document.getElementById('installDetails').textContent =
+            'Setup action: ' + action + '. Open or update any Pull Request in your selected repositories and PR Guard AI will automatically scan the diff, post a review comment, and report a Check Run.';
+        }
+      })();
+    </script>
+    
 </body>
 </html>
