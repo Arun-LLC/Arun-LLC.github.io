@@ -548,11 +548,11 @@ footer.glass-footer {
       <ul>
         <li>Pull request diffs are analyzed in memory to detect potential secrets, bugs, and security issues and post review results back to the pull request.</li>
         <li>Source code and diffs are <strong>never used to train AI models</strong> and are not shared with third parties except an explicitly configured LLM inference endpoint when AI review is enabled on a paid plan.</li>
-        <li>We store only your GitHub account/organization ID, active plan slug, unit count, and monthly check counter in our billing database.</li>
+        <li>We store only your GitHub account/organization ID, active plan slug, unit count, monthly check counter, and optional user-created <code>/learn</code> review preference strings (never source code).</li>
       </ul>
 
       <h3>3. Data Retention &amp; Deletion</h3>
-      <p>When you uninstall the GitHub App or cancel your Marketplace subscription, billing records can be deleted upon request by contacting support.</p>
+      <p>Usage counters, free/cancelled subscription rows, and saved <code>/learn</code> preferences are automatically purged when you uninstall the GitHub App (<code>installation.deleted</code>), or anytime via <code>/learnings clear</code> or email support.</p>
 
       <h3>4. Security</h3>
       <p>All incoming GitHub webhook payloads are authenticated using HMAC-SHA256 (<code>X-Hub-Signature-256</code>), and communication uses HTTPS/TLS.</p>

@@ -539,21 +539,24 @@ footer.glass-footer {
     <div class="glass-card" style="--d:0;max-width:920px;margin:0 auto;">
       <span class="pill"><span class="pill-dot"></span>Quickstart &amp; Reference</span>
       <h1><span class="grad-text">Documentation</span> &amp; <code>.prguard.yml</code></h1>
-      <p class="lead">Install PR Guard AI in one click with zero GitHub Actions YAML files required.</p>
+      <p class="lead">Install PR Guard AI in one click with zero GitHub Actions YAML files required—or run locally with <code>pre-commit</code>.</p>
 
       <h3>1. Install on Any Repository</h3>
       <ol>
         <li>Open <a href="https://github.com/apps/pr-guard-ai-by-arun-llc/installations/new">Install PR Guard AI</a> and choose your account or organization repositories.</li>
         <li>Open or update any Pull Request (<code>opened</code>, <code>synchronize</code>, or <code>reopened</code>), or click <strong>Re-run</strong> on a Check Run.</li>
-        <li>Review the upserted executive report with its Mermaid blast-radius graph, test-coverage guard, exact line annotations in <strong>Files changed</strong>, and click <strong>Commit suggestion</strong> on 1-click fixes.</li>
+        <li>Review the upserted executive report with its Mermaid symbol blast-radius graph, automatic PR labels, test-coverage guard, exact line annotations in <strong>Files changed</strong>, and click <strong>Commit suggestion</strong> on 1-click fixes.</li>
       </ol>
 
-      <h3>2. PR Comment Slash Commands</h3>
+      <h3>2. PR Comment &amp; Thread Slash Commands</h3>
       <ul>
-        <li><code>/review</code> or <code>@pr-guard</code> — Runs the full PR review (report + Mermaid diagram + inline fixes + optional AI pass).</li>
+        <li><code>/review</code> or <code>@pr-guard</code> — Runs the full PR review (report + Mermaid diagram + inline fixes + auto-labels + optional AI pass).</li>
         <li><code>/security</code> — Posts a focused security audit across secrets, RCE sinks, XSS, TLS, and container/CI risks.</li>
         <li><code>/summary</code> — Generates a concise walkthrough, size badge, and Mermaid blast-radius graph.</li>
-        <li><code>/help</code> — Replies in the PR with available slash commands and <code>.prguard.yml</code> hints.</li>
+        <li><code>/explain</code> — Walks through changed files and AST-extracted functions/classes.</li>
+        <li><code>/learn &lt;rule&gt;</code> — Saves a persistent repository preference (or <code>/learnings clear</code>).</li>
+        <li><code>@pr-guard</code> inside any inline review comment thread — Explains or suppresses that rule right in the thread.</li>
+        <li><code>/help</code> — Replies in the PR with available commands and <code>.prguard.yml</code> hints.</li>
       </ul>
 
       <h3>3. Optional Per-Repo Configuration (<code>.prguard.yml</code>)</h3>
@@ -564,16 +567,17 @@ ignore_paths:
 disable_rules:
   - &#x27;Bare except clause&#x27;
 enable_ai: true
+auto_label: true
 custom_instructions: &#x27;Prioritize auth checks and SQL injection safety.&#x27;
 </pre>
 
-      <h3>4. What Gets Checked Automatically (42 Rules)</h3>
+      <h3>4. What Gets Checked Automatically (47 Rules)</h3>
       <ul>
-        <li><strong>Secrets (15 Detectors → blocks Check Run)</strong>: AWS keys, GitHub tokens, OpenAI/Anthropic/OpenRouter keys, Stripe live, SendGrid, Twilio, npm, PyPI, Google API, Hugging Face, Slack, Private Keys, DB URIs, and hardcoded JWTs.</li>
+        <li><strong>Secrets &amp; Conflict Markers (16 Critical → blocks Check Run)</strong>: AWS keys, GitHub tokens, OpenAI/Anthropic/OpenRouter keys, Stripe live, SendGrid, Twilio, npm, PyPI, Google API, Hugging Face, Slack, Private Keys, DB URIs, hardcoded JWTs, and Git merge conflict markers.</li>
         <li><strong>Deterministic Python AST (6 Rules · Zero LLM Key Needed)</strong>: variable taint flow into SQL <code>.execute()</code> / shell sinks, blocking <code>time.sleep()</code> / <code>requests.*</code> / <code>subprocess.*</code> inside <code>async def</code>, multi-line silent <code>except Exception: pass</code> handlers, unreachable code after terminal statements, duplicate <code>if/elif</code> branches, duplicate dict keys, plus function/class Mermaid blast-radius mapping.</li>
-        <li><strong>Multi-Lang Security, IaC &amp; Reliability (21 Rules + 1-Click Fixes)</strong>: <code>subprocess(..., shell=True)</code>, <code>yaml.load()</code>, <code>verify=False</code>, plain <code>http://</code>, <code>hashlib.md5/sha1</code>, bare <code>except:</code>, Python <code>eval/exec/os.system/pickle</code>, JS <code>child_process.exec</code> / <code>new Function</code>, Go <code>exec.Command("sh", "-c")</code>, SQL interpolation, XSS sinks, Dockerfile <code>USER root</code> / <code>chmod 777</code> / <code>curl | sh</code>, GitHub Actions script injection, and missing <code>timeout=</code>.</li>
+        <li><strong>Multi-Lang Security, Supply-Chain &amp; IaC (25 Rules + 1-Click Fixes)</strong>: <code>subprocess(..., shell=True)</code>, <code>yaml.load()</code>, <code>verify=False</code>, Node <code>rejectUnauthorized: false</code> / <code>NODE_TLS_REJECT_UNAUTHORIZED=0</code>, plain <code>http://</code>, <code>hashlib.md5/sha1</code>, bare <code>except:</code>, Python <code>eval/exec/os.system/pickle</code>, JS <code>child_process.exec</code> / <code>new Function</code>, Go <code>exec.Command("sh", "-c")</code>, SQL interpolation, XSS sinks, unpinned Dockerfile <code>FROM :latest</code> / <code>USER root</code> / <code>chmod 777</code> / <code>curl | sh</code>, floating <code>package.json</code> <code>*</code>/<code>latest</code> deps, GitHub Actions <code>@main</code> refs &amp; script injection, and missing <code>timeout=</code>.</li>
       </ul>
-      <p style="margin-top:20px;font-size:13.5px;color:var(--muted);">Want to self-host the open-source backend? See <a href="https://github.com/Arun-LLC/pr-guard-ai">GitHub source</a> or <a href="setup.html">self-hosted manifest setup</a>.</p>
+      <p style="margin-top:20px;font-size:13.5px;color:var(--muted);">Run offline before committing with <code>pr-guard scan --staged</code> (or <code>.pre-commit-hooks.yaml</code>), or self-host with <code>docker compose up -d</code> via <a href="https://github.com/Arun-LLC/pr-guard-ai">GitHub source</a>.</p>
     </div>
     
 
