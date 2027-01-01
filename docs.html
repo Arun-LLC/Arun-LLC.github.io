@@ -544,13 +544,16 @@ footer.glass-footer {
       <h3>1. Install on Any Repository</h3>
       <ol>
         <li>Open <a href="https://github.com/apps/pr-guard-ai-by-arun-llc/installations/new">Install PR Guard AI</a> and choose your account or organization repositories.</li>
-        <li>Open or update any Pull Request (<code>opened</code>, <code>synchronize</code>, or <code>reopened</code>).</li>
-        <li>Review the executive report, line annotations in <strong>Files changed</strong>, and click <strong>Commit suggestion</strong> on inline auto-fixes.</li>
+        <li>Open or update any Pull Request (<code>opened</code>, <code>synchronize</code>, or <code>reopened</code>), or click <strong>Re-run</strong> on a Check Run.</li>
+        <li>Review the upserted executive report with its Mermaid blast-radius graph, test-coverage guard, exact line annotations in <strong>Files changed</strong>, and click <strong>Commit suggestion</strong> on 1-click fixes.</li>
       </ol>
 
-      <h3>2. PR Comment Commands</h3>
+      <h3>2. PR Comment Slash Commands</h3>
       <ul>
-        <li><code>/review</code> or <code>@pr-guard</code> — Re-runs PR Guard AI on demand from any PR comment.</li>
+        <li><code>/review</code> or <code>@pr-guard</code> — Runs the full PR review (report + Mermaid diagram + inline fixes + optional AI pass).</li>
+        <li><code>/security</code> — Posts a focused security audit across secrets, RCE sinks, XSS, TLS, and container/CI risks.</li>
+        <li><code>/summary</code> — Generates a concise walkthrough, size badge, and Mermaid blast-radius graph.</li>
+        <li><code>/help</code> — Replies in the PR with available slash commands and <code>.prguard.yml</code> hints.</li>
       </ul>
 
       <h3>3. Optional Per-Repo Configuration (<code>.prguard.yml</code>)</h3>
@@ -564,10 +567,10 @@ enable_ai: true
 custom_instructions: &#x27;Prioritize auth checks and SQL injection safety.&#x27;
 </pre>
 
-      <h3>4. What Gets Checked Automatically</h3>
+      <h3>4. What Gets Checked Automatically (36 Rules)</h3>
       <ul>
-        <li><strong>Secrets (Critical → blocks Check Run)</strong>: AWS keys, GitHub tokens, OpenAI/Anthropic keys, Stripe live keys, Google API keys, Hugging Face, Slack, Private Keys, DB URIs with passwords.</li>
-        <li><strong>Security &amp; Reliability (with 1-Click Fixes)</strong>: <code>subprocess(..., shell=True)</code>, <code>yaml.load()</code>, <code>verify=False</code>, <code>hashlib.md5/sha1</code>, bare <code>except:</code>, <code>eval/exec</code>, SQL interpolation, XSS sinks, GitHub Actions script injection, missing <code>timeout=</code>.</li>
+        <li><strong>Secrets (15 Detectors → blocks Check Run)</strong>: AWS keys, GitHub tokens, OpenAI/Anthropic/OpenRouter keys, Stripe live, SendGrid, Twilio, npm, PyPI, Google API, Hugging Face, Slack, Private Keys, DB URIs, and hardcoded JWTs.</li>
+        <li><strong>Multi-Lang Security, IaC &amp; Reliability (21 Rules + 1-Click Fixes)</strong>: <code>subprocess(..., shell=True)</code>, <code>yaml.load()</code>, <code>verify=False</code>, plain <code>http://</code>, <code>hashlib.md5/sha1</code>, bare <code>except:</code>, Python <code>eval/exec/os.system/pickle</code>, JS <code>child_process.exec</code> / <code>new Function</code>, Go <code>exec.Command("sh", "-c")</code>, SQL interpolation, XSS sinks, Dockerfile <code>USER root</code> / <code>chmod 777</code> / <code>curl | sh</code>, GitHub Actions script injection, and missing <code>timeout=</code>.</li>
       </ul>
       <p style="margin-top:20px;font-size:13.5px;color:var(--muted);">Want to self-host the open-source backend? See <a href="https://github.com/Arun-LLC/pr-guard-ai">GitHub source</a> or <a href="setup.html">self-hosted manifest setup</a>.</p>
     </div>
