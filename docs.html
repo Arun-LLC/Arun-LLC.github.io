@@ -567,9 +567,10 @@ enable_ai: true
 custom_instructions: &#x27;Prioritize auth checks and SQL injection safety.&#x27;
 </pre>
 
-      <h3>4. What Gets Checked Automatically (36 Rules)</h3>
+      <h3>4. What Gets Checked Automatically (42 Rules)</h3>
       <ul>
         <li><strong>Secrets (15 Detectors → blocks Check Run)</strong>: AWS keys, GitHub tokens, OpenAI/Anthropic/OpenRouter keys, Stripe live, SendGrid, Twilio, npm, PyPI, Google API, Hugging Face, Slack, Private Keys, DB URIs, and hardcoded JWTs.</li>
+        <li><strong>Deterministic Python AST (6 Rules · Zero LLM Key Needed)</strong>: variable taint flow into SQL <code>.execute()</code> / shell sinks, blocking <code>time.sleep()</code> / <code>requests.*</code> / <code>subprocess.*</code> inside <code>async def</code>, multi-line silent <code>except Exception: pass</code> handlers, unreachable code after terminal statements, duplicate <code>if/elif</code> branches, duplicate dict keys, plus function/class Mermaid blast-radius mapping.</li>
         <li><strong>Multi-Lang Security, IaC &amp; Reliability (21 Rules + 1-Click Fixes)</strong>: <code>subprocess(..., shell=True)</code>, <code>yaml.load()</code>, <code>verify=False</code>, plain <code>http://</code>, <code>hashlib.md5/sha1</code>, bare <code>except:</code>, Python <code>eval/exec/os.system/pickle</code>, JS <code>child_process.exec</code> / <code>new Function</code>, Go <code>exec.Command("sh", "-c")</code>, SQL interpolation, XSS sinks, Dockerfile <code>USER root</code> / <code>chmod 777</code> / <code>curl | sh</code>, GitHub Actions script injection, and missing <code>timeout=</code>.</li>
       </ul>
       <p style="margin-top:20px;font-size:13.5px;color:var(--muted);">Want to self-host the open-source backend? See <a href="https://github.com/Arun-LLC/pr-guard-ai">GitHub source</a> or <a href="setup.html">self-hosted manifest setup</a>.</p>
